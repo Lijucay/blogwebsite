@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@plugin 'tailwind-scrollbar-hide';
+
+blockquote {
+    @apply bg-gray-500 text-white p-3 rounded-2xl my-3
+}
+
+section {
+    h1 {
+        @apply text-4xl font-bold mb-3
+    }
+
+    h2 {
+        @apply text-3xl font-bold mb-3
+    }
+
+    h3 {
+        @apply text-2xl font-bold mb-3 mt-3
+    }
+
+    pre {
+        @apply rounded-2xl p-3 my-3 overflow-scroll scrollbar-hide
+    }
+
+    :not(pre) code {
+        @apply bg-[#0f111A] text-white px-2 rounded-full whitespace-nowrap inline-block align-middle;
+    }
+}
