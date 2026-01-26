@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useSearchParams } from "next/navigation";
-import React, { useLayoutEffect, useMemo, useRef, useState } from "react";
+import React, { useLayoutEffect, useRef, useState } from "react";
 import { animated, useSpring } from "@react-spring/web";
 
 const filters = ['all', 'damier', 'qwotable', 'node_to_self'] as const;
@@ -52,7 +52,7 @@ export default function FilterNav() {
         >
             <animated.div
                 style={spring}
-                className="absolute top-1 bottom-1 rounded-full bg-black"
+                className="absolute top-1 bottom-1 rounded-full bg-white"
             />
 
             {filters.map((f) => (
@@ -65,7 +65,7 @@ export default function FilterNav() {
                         else pillRefs.current.delete(f);
                     }}
                     className={`relative z-10 px-4 py-2 rounded-full whitespace-nowrap transition-all duration-150
-                     ${activeFilter === f ? "bg-black text-white" : "bg-gray-200"}
+                     ${activeFilter === f ? "bg-white text-black" : "bg-gray-800 text-white"}
                     `}
                 >
                     {f.charAt(0).toUpperCase() + f.slice(1).replaceAll("_", " ")}

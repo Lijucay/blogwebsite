@@ -23,7 +23,7 @@ export default function RootLayout({
             href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght,ROND@6..144,1..1000,100&display=swap"
             rel="stylesheet"/>
     </head>
-      <body>
+      <body className="bg-black">
         {children}
       </body>
     </html>

@@ -7,11 +7,14 @@ import remarkRehype from "remark-rehype";
 import rehypeShiki from "@shikijs/rehype";
 import rehypeStringify from "rehype-stringify";
 import { cache } from 'react';
+import remarkMath from "remark-math";
+import rehypeKatex from "rehype-katex";
 
 export interface PostData {
     id: string;
     title: string;
     date: string;
+    pdfUrl?: string;
     category: string;
     content: string;
 }
@@ -41,8 +44,10 @@ export const getPostById = cache(async (id: string) => {
 
     const processedContent = await unified()
         .use(remarkParse)
+        .use(remarkMath)
         .use(remarkRehype)
         .use(rehypeShiki, { theme: 'material-theme-ocean' })
+        .use(rehypeKatex)
         .use(rehypeStringify)
         .process(matterResult.content);
 

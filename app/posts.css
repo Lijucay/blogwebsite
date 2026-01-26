@@ -24,7 +24,7 @@ section {
     }
 
     :not(pre) code {
-        @apply bg-[#0f111A] text-white px-2 rounded-full whitespace-nowrap inline-block align-middle;
+        @apply bg-white text-black px-2 rounded-full whitespace-nowrap inline-block align-middle;
     }
 
     img {

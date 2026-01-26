@@ -30,7 +30,7 @@ export default function Search({ className, placeholder }: { className?: string;
                 Search
             </label>
             <input
-                className="peer block mx-auto w-4/5 rounded-full border border-gray-200 py-2.25 pl-10 text-sm outline-2 placeholder:text-gray-500"
+                className="peer block mx-auto w-4/5 rounded-full border-3 border-white text-white py-2.25 pl-10 text-sm outline-2 placeholder:text-gray-500"
                 placeholder={placeholder}
                 onChange={(e) => {
                     handleSearch(e.target.value);

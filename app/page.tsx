@@ -22,7 +22,7 @@ export default async function Home(props: {
       <div className="w-4/5 mx-auto">
         <header className="flex flex-row items-center w-4/5 mx-auto mt-5">
           <a href="/" className="flex flex-row hover:opacity-80 focus:opacity-60">
-              <Image className="pointer-events-none select-none" src={Logo.src} width={30} height={30} alt="logo" />
+              <Image className="pointer-events-none select-none invert" src={Logo.src} width={30} height={30} alt="logo" />
           </a>
             <Search placeholder="Search posts..."/>
         </header>
