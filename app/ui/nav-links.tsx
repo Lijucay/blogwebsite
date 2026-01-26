@@ -15,7 +15,16 @@ export default function NavLinks() {
     return (
         <>
             {links.map((link) => {
-                <Link key={link.name} href={link.href} className="px-4 py-2 rounded-full bg-gray-200">
+                <Link
+                    key={link.name}
+                    href={link.href}
+                    className={clsx(
+                        'px-4 py-2 rounded-full bg-gray-200 hover:opacity-80 transition-all',
+                        {
+                            'bg-black text-white': pathname === link.href,
+                        },
+                    )}
+                >
                     <p>{link.name}</p>
                 </Link>
             })}

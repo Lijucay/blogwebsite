@@ -26,4 +26,12 @@ section {
     :not(pre) code {
         @apply bg-[#0f111A] text-white px-2 rounded-full whitespace-nowrap inline-block align-middle;
     }
+
+    img {
+        @apply rounded-2xl sm:max-w-full lg:max-w-150 my-5;
+    }
+
+    ul {
+        @apply my-5 list-disc ps-5
+    }
 }

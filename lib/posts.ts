@@ -1,13 +1,12 @@
 import fs from 'fs';
 import path from "path";
 import matter from "gray-matter";
-import {remark} from "remark";
-import html from 'remark-html';
 import {unified} from "unified";
 import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import rehypeShiki from "@shikijs/rehype";
 import rehypeStringify from "rehype-stringify";
+import { cache } from 'react';
 
 export interface PostData {
     id: string;
@@ -18,6 +17,7 @@ export interface PostData {
 }
 
 const postDir = path.join(process.cwd(), 'posts');
+const ITEMS_PER_PAGE = 12;
 
 function getAllFiles(dirPath: string, arrayOfFiles: string[] = []): string[] {
     const files = fs.readdirSync(dirPath);
@@ -34,7 +34,7 @@ function getAllFiles(dirPath: string, arrayOfFiles: string[] = []): string[] {
     return arrayOfFiles;
 }
 
-export async function getSortedPostsData(): Promise<PostData[]> {
+export const getSortedPostsData = cache(async () => {
     const allFilePaths = getAllFiles(postDir);
 
     const postPromises = allFilePaths.map(async (fullPath) => {
@@ -67,4 +67,22 @@ export async function getSortedPostsData(): Promise<PostData[]> {
     const allPostsData = await Promise.all(postPromises);
 
     return allPostsData.sort((a, b) => (a.date < b.date ? 1 : -1));
+})
+
+const norm = (s: string) =>
+    (s ?? "")
+        .toLowerCase()
+        .trim()
+        .replaceAll("_", " ")
+        .replace(/\s+/g, "")
+
+export async function getFilteredEntries(query: string, entries: PostData[], filter: string) {
+    const q = norm(query);
+
+    return entries.filter((entry) => {
+        const matchesQuery = !q || norm(entry.title).includes(q) || norm(entry.category).includes(q);
+        const matchesFilter = filter === 'all' || entry.category === filter;
+
+        return matchesQuery && matchesFilter;
+    })
 }

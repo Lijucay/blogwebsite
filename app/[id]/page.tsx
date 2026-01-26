@@ -1,4 +1,3 @@
-import '@/app/posts.css';
 import {getSortedPostsData} from "@/lib/posts";
 
 export async function generateStaticParams() {
@@ -21,9 +20,13 @@ export default async function PostPage({ params }: { params: Promise<{ id: strin
     return (
         <article className="md:w-4/5 mx-auto p-6 scrollbar-hide">
             <header className="text-center mb-8">
-                <span className="google-sans-flex-text font-semibold uppercase tracking-wide">{post.category.replaceAll('_', ' ')}</span>
                 <h1 className="google-sans-flex-title text-5xl text-black font-bold uppercase tracking-wide">{post.title}</h1>
-                <p className="text-gray-400 mt-4">{post.date.toString()}</p>
+                <span className="google-sans-flex-text font-semibold uppercase tracking-wide">{
+                    post.category.replaceAll('_', ' ')
+                } &bull; {new Date(post.date).toLocaleString(
+                    undefined,
+                    {dateStyle: "medium"}
+                )}</span>
             </header>
             <section className="google-sans-flex-text" dangerouslySetInnerHTML={{ __html: post.content }} />
         </article>

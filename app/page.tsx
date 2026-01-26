@@ -1,13 +1,22 @@
 import Image from "next/image";
-import { getSortedPostsData } from "@/lib/posts";
 import Logo from '@/public/logo_icon.png';
+import Search from "@/app/ui/search";
+import {Suspense} from "react";
+import {BlogEntryGridSkeleton} from "@/app/ui/skeletons";
+import EntriesGrid from "@/app/ui/entries/entries";
+import FilterNav from "@/app/ui/FilterNav";
 
-export default async function Home({ searchParams }: { searchParams: { filter? : string } }) {
-  const allPosts = await getSortedPostsData();
-  const activeFilter = searchParams.filter || 'all';
-
-  const filteredPosts = activeFilter === 'all' ? allPosts :
-      allPosts.filter(post => post.category.toLowerCase() === activeFilter.toLowerCase())
+export default async function Home(props: {
+    searchParams?: Promise<{
+        query?: string;
+        page?: number;
+        filter?: string;
+    }>;
+}) {
+    const searchParams = await props.searchParams;
+    const query = searchParams?.query || '';
+    const filter = searchParams?.filter ?? 'all';
+    const currentPage = Number(searchParams?.page) || 1;
 
   return (
       <div className="w-4/5 mx-auto">
@@ -15,24 +24,13 @@ export default async function Home({ searchParams }: { searchParams: { filter? :
           <a href="/" className="flex flex-row hover:opacity-80 focus:opacity-60">
               <Image className="pointer-events-none select-none" src={Logo.src} width={30} height={30} alt="logo" />
           </a>
+            <Search placeholder="Search posts..."/>
         </header>
-          <nav className="flex gap-4 mb-8 mt-10 w-100 mx-auto">
-              {['all', 'damier', 'qwotable', 'node_to_self'].map(f => (
-                  <a key={f} href={`?filter=${f}`} className={`px-4 py-2 rounded-full ${activeFilter === f ? 'bg-black text-white' : 'bg-gray-200'}`}>
-                      {f.charAt(0).toUpperCase() + f.slice(1).replaceAll('_', ' ')}
-                  </a>
-              ))}
-          </nav>
+          <FilterNav />
 
-          <div className="grid gap-4">
-              {filteredPosts.map(post => (
-                  <a href={`/blog/${post.id}`} key={post.id} className="border p-4 rounded shadow">
-                      <span className="text-xs font-mono uppercase text-black">{post.category.replaceAll('_', ' ')}</span>
-                      <h2 className="google-sans-flex-title text-xl font-bold">{post.title}</h2>
-                      <p className="text-black">{post.date.toString()}</p>
-                  </a>
-              ))}
-          </div>
+          <Suspense key={query + currentPage + filter} fallback={BlogEntryGridSkeleton()}>
+              <EntriesGrid query={query} filter={filter}/>
+          </Suspense>
       </div>
   );
 }

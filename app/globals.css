@@ -1,8 +1,14 @@
 @import "tailwindcss";
 
+@plugin 'tailwind-scrollbar-hide';
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
+}
+
+* {
+    @apply scrollbar-hide;
 }
 
 .google-sans-flex-title {
