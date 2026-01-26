@@ -1,19 +1,13 @@
-import {getSortedPostsData} from "@/lib/posts";
+import {getPostIndex, getPostById} from "@/lib/posts";
 
 export async function generateStaticParams() {
-    const posts = await getSortedPostsData();
-
-    const ids = Array.from(new Set(posts.map(post => post.id)));
-
-    return ids.map((id) => ({
-        id: id
-    }));
+    const posts = await getPostIndex();
+    return posts.map((p) => ({ id: p.id }))
 }
 
 export default async function PostPage({ params }: { params: Promise<{ id: string }> }) {
     const { id } = await params;
-    const posts = await getSortedPostsData();
-    const post = posts.find(p => p.id === id);
+    const post = await getPostById(id);
 
     if (!post) return <div>Post not found</div>
 

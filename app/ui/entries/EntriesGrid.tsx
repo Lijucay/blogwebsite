@@ -1,4 +1,4 @@
-import {getFilteredEntries, getSortedPostsData} from "@/lib/posts";
+import {getFilteredEntries, getPostIndex} from "@/lib/posts";
 import AnimatedEntriesGrid from "@/app/ui/entries/AnimatedEntriesGrid";
 
 export default async function EntriesGrid({
@@ -8,7 +8,7 @@ export default async function EntriesGrid({
     query: string;
     filter: string;
 }) {
-    const entries = await getSortedPostsData();
+    const entries = await getPostIndex();
     const filtered = await getFilteredEntries(query, entries, filter);
 
     return <AnimatedEntriesGrid entries={filtered}/>

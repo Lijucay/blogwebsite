@@ -2,12 +2,12 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
-import {PostData} from "@/lib/posts";
+import { PostIndex } from "@/lib/posts";
 
 export default function AnimatedEntriesGrid({
     entries
 }: {
-    entries: PostData[]
+    entries: PostIndex[]
 }) {
     return (
         <motion.div
@@ -41,6 +41,7 @@ export default function AnimatedEntriesGrid({
                                 undefined,
                                 {dateStyle: "medium"}
                             )}</div>
+                            <div className="">{e.excerpt}...</div>
                         </Link>
                     </motion.div>
                 ))}

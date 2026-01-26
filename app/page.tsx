@@ -3,7 +3,7 @@ import Logo from '@/public/logo_icon.png';
 import Search from "@/app/ui/search";
 import {Suspense} from "react";
 import {BlogEntryGridSkeleton} from "@/app/ui/skeletons";
-import EntriesGrid from "@/app/ui/entries/entries";
+import EntriesGrid from "@/app/ui/entries/EntriesGrid";
 import FilterNav from "@/app/ui/FilterNav";
 
 export default async function Home(props: {
